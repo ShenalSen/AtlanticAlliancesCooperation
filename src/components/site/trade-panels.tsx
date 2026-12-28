@@ -8,8 +8,8 @@ import { photos } from "@/content/images";
 import { sourcing } from "@/content/pages";
 
 const looks = [
-  { icon: ArrowDownLeft, photo: photos.shipLoaded, position: "45% 50%", way: -1, tone: "text-blue-text" },
-  { icon: ArrowUpRight, photo: photos.aircraftClimbing, position: "46% 45%", way: 1, tone: "text-teal-text" },
+  { icon: ArrowDownLeft, photo: photos.shipLoaded, position: "45% 50%", way: -1, tone: "text-blue-text", side: "lg:left-0" },
+  { icon: ArrowUpRight, photo: photos.aircraftClimbing, position: "36% 45%", way: 1, tone: "text-teal-text", side: "lg:right-0 lg:left-auto" },
 ];
 
 /** Moves the bright spot on the glass to the pointer. */
@@ -29,7 +29,7 @@ const bend = `data:image/svg+xml,${encodeURIComponent(
 
 export function TradePanels() {
   return (
-    <section className="flex flex-col bg-night lg:h-[88svh] lg:min-h-[36rem] lg:flex-row">
+    <section className="@container flex flex-col bg-night lg:h-[88svh] lg:min-h-[36rem] lg:flex-row">
       <h2 className="sr-only">{sourcing.trade.title}</h2>
       <svg aria-hidden className="absolute size-0">
         <filter id="liquid-bend" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
@@ -38,17 +38,23 @@ export function TradePanels() {
         </filter>
       </svg>
       {sourcing.trade.items.map((d, i) => {
-        const { icon: Icon, photo, position, way, tone } = looks[i];
+        const { icon: Icon, photo, position, way, tone, side } = looks[i];
         return (
-          <article key={d.title} onPointerMove={shine} className="trade-panel relative flex min-h-[34rem] items-end overflow-hidden p-[clamp(0.75rem,2.2vw,2.5rem)] pt-56 lg:min-h-0">
-            {/* Taller than the panel and moved up, so that the glass does not hide the ship or the aircraft. */}
-            <div className="absolute inset-x-0 -top-[24%] bottom-0">
-              <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 80vw, 150vw" quality={82} className="trade-photo object-cover" style={{ objectPosition: position }} />
+          <article key={d.title} onPointerMove={shine} className="trade-panel relative flex min-h-[34rem] min-w-0 items-end overflow-hidden p-[clamp(0.75rem,2.2vw,2.5rem)] pt-56 lg:min-h-0">
+            {/*
+              Always as wide as the open panel and fixed to the outer edge, so that opening a panel uncovers the photo.
+              Resizing it on every frame made it shiver. It is taller than the panel and moved up, so that the glass does
+              not hide the ship or the aircraft.
+            */}
+            <div className={`absolute inset-x-0 -top-[24%] bottom-0 lg:w-[57.5cqw] ${side}`}>
+              <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 75vw, 150vw" quality={82} className="object-cover" style={{ objectPosition: position }} />
             </div>
             <div aria-hidden className="absolute inset-0 bg-linear-to-t from-night/70 to-transparent to-60%" />
-            <div className="trade-glass liquid relative w-full max-w-[44rem] rounded-[2rem] p-6 lg:p-9">
+            <div aria-hidden className="trade-shade absolute inset-0 bg-night/45" />
+            {/* The same width whether its panel is open or not, for the same reason. */}
+            <div className={`trade-glass liquid relative w-full rounded-[2rem] p-6 lg:absolute lg:bottom-[clamp(0.75rem,2.2vw,2.5rem)] lg:w-[min(40rem,calc(42.5cqw-2*clamp(0.75rem,2.2vw,2.5rem)))] lg:p-8 ${i ? "lg:right-[clamp(0.75rem,2.2vw,2.5rem)]" : "lg:left-[clamp(0.75rem,2.2vw,2.5rem)]"}`}>
               <div className="flex items-center gap-5">
-                <span className="liquid grid size-16 shrink-0 place-items-center overflow-hidden rounded-full lg:size-20">
+                <span className="glass-lit grid size-16 shrink-0 place-items-center overflow-hidden rounded-full lg:size-20">
                   <Icon aria-hidden strokeWidth={1.8} className={`trade-arrow size-8 lg:size-10 ${tone}`} style={{ "--way": way } as CSSProperties} />
                 </span>
                 <h3 className="display-2">{d.title}</h3>

@@ -168,22 +168,21 @@ html[data-motion="paused"] .marquee-track { animation-play-state: paused; }
 .prose-legal li + li { margin-top: 0.4rem; }
 .prose-legal strong { color: var(--color-foam); font-weight: 600; }
 
-/* Import and Export panels: the pointed-at panel widens, its photo moves closer and its arrow travels the way the goods do. */
-.trade-panel { flex: 1 1 0%; transition: flex-grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.trade-photo { transition: scale 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.trade-glass { transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+/*
+  Import and Export panels: the pointed-at panel opens, the other dims, and the arrow travels the way the goods do.
+  Only the divider moves. The photos and the glass never change size, because that made them shiver.
+*/
+.trade-panel { flex: 1 1 0%; transition: flex-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.trade-shade { opacity: 0; transition: opacity 0.5s; }
 @media (hover: hover) and (width >= 64rem) {
-  .trade-panel:hover, .trade-panel:focus-within { flex-grow: 1.35; }
-}
-@media (hover: hover) {
-  .trade-panel:is(:hover, :focus-within) .trade-photo { scale: 1.07; }
-  .trade-panel:is(:hover, :focus-within) .trade-glass { translate: 0 -10px; }
+  .trade-panel:is(:hover, :focus-within) { flex-grow: 1.35; }
+  .trade-panel:not(:hover, :focus-within):is(:has(~ .trade-panel:is(:hover, :focus-within)), .trade-panel:is(:hover, :focus-within) ~ *) .trade-shade { opacity: 1; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .trade-panel:is(:hover, :focus-within) .trade-arrow { animation: travel-through 0.75s cubic-bezier(0.6, 0, 0.2, 1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .trade-panel, .trade-photo, .trade-glass { transition: none; }
+  .trade-panel, .trade-shade { transition: none; }
 }
 @keyframes travel-through {
   0% { translate: 0 0; }

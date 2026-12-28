@@ -31,7 +31,7 @@ export function CrossingHeader({ children }: { children: React.ReactNode }) {
       </div>
       <div className="relative min-h-[22rem] grow">
         <Model draw={drawCrossing} label={freight.model} stages={{ count: 2, seconds: 11, active: mode, onChange: setMode }} className="absolute inset-0" />
-        <MotionToggle className="absolute bottom-4 right-5" />
+        <MotionToggle className="absolute bottom-4 right-[clamp(1.25rem,4.5vw,5.5rem)]" />
       </div>
     </section>
   );

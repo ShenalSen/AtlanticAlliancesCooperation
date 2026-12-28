@@ -42,6 +42,8 @@ Rules:
 - Used for: the floating menu bar and its dropdown, choices beside a drawing, panels on photos, the client strip, the form and second buttons.
 - Use it only where something lies behind it. On a plain background it looks like a grey box.
 - `liquid` is a clearer version with bright rims and a highlight that follows the pointer. It is used once, for Import and Export on the sourcing page. It needs a strong photo behind it.
+- On the home page, "Three things we do for you" is a row of photo panels. The one pointed at opens and the others make room.
+- In the home page panels, only the edge moves when one opens; resizing a photo on every frame makes it shiver. Import and Export keep the zoom and lift, because the owner prefers them.
 - Text on glass is `foam`. Visitors who ask their device for less transparency get solid panels.
 
 ## 3. Type
@@ -85,7 +87,7 @@ Large animated line drawings on canvas, light lines on the dark background. Each
 | Freight forwarding | Cross-section: a plane above, a ship below, same start and end. Visitors switch between air and sea | Speed against cost and volume |
 | Customs clearance | Sheets of paper line up with a container, then a gate opens and the line turns teal | Why documents matter |
 | Storage and delivery | A warehouse seen in outline; cartons go to shelves, then out along streets to doors | Storage, transport and door-to-door |
-| Products | Each product drawn as a turning wire model | What can be sourced |
+| Products | Each product drawn as a turning wire model, changing every 3 seconds. The list to choose from is hidden on phones and tablets | What can be sourced |
 | About Us | Many lines from across the world meet at one point and spread out in Sri Lanka | The tagline |
 | Why Choose Us | A bridge built in five parts, each above its card, with a lorry crossing from suppliers abroad to Sri Lanka | The company is the bridge, and five reasons hold it up |
 
@@ -106,6 +108,7 @@ Each drawing plays in stages that match the text beside it. Selecting a line of 
 - Prefer real company photos. Otherwise use licensed stock with dark or night scenes: ports at dusk, ships at sea, aircraft at night.
 - Give them one treatment: slightly darkened, cool tone, with a `night` gradient where text sits on top.
 - The profile's pictures are mostly about 735px wide and their licences are unknown. **Do not use them.**
+- A photo must show what the words beside it say. Keep its own colours and lay a light see-through blue over it, about a quarter strength. Do not recolour a photo entirely in blue: the owner found that artificial.
 - Never present stock photos as the company's own staff, vehicles or buildings. Avoid large logos of other companies.
 - Use each photo once. Record author, licence and source for `/image-credits`.
 
@@ -115,7 +118,7 @@ Each drawing plays in stages that match the text beside it. Selecting a line of 
 - **Focus ring:** 3px `foam`, with a gap, visible on every background.
 - **Form fields:** `shelf` fill, `edge` border, label always above. Errors use `danger`, an icon and words.
 - **Cookie button:** 48px round, bottom left, `shelf` (dark blue) with an off-white cookie drawn in lines. It must not cover text on the first screen on desktop.
-- **Client strip:** one glass strip over a photo, with no visible heading. All logos in `foam`, so they read as one set.
+- **Client strip:** one glass strip at the end of "Three things we do for you", with no visible heading. All logos in `foam`, so they read as one set.
 - **Tap targets:** at least 44px.
 
 ## 10. Avoid

@@ -7,6 +7,7 @@ import { HeroGlobe } from "@/components/site/hero";
 import { Journey } from "@/components/site/journey";
 import { JsonLd } from "@/components/site/json-ld";
 import { MotionToggle } from "@/components/site/motion-toggle";
+import { ServicePanels } from "@/components/site/service-panels";
 import { Button } from "@/components/ui/button";
 import { closing, hero, portfolio, reasons } from "@/content/home";
 import { photos } from "@/content/images";
@@ -42,7 +43,7 @@ export default function HomePage() {
 
       <section className="first-screen relative flex flex-col justify-end overflow-hidden bg-night">
         <HeroGlobe />
-        <div aria-hidden className="absolute inset-0 bg-linear-to-t from-night from-22% via-night/80 via-46% to-transparent to-62% lg:from-16% lg:via-night/65 lg:via-36% lg:to-60%" />
+        <div aria-hidden className="absolute inset-0 bg-linear-to-t from-night from-22% via-night/80 via-46% to-transparent to-62% lg:from-14% lg:via-night/65 lg:via-31% lg:to-48%" />
         <div aria-hidden className="absolute inset-y-0 left-0 hidden w-[48%] bg-linear-to-r from-night/85 via-night/50 to-transparent lg:block" />
         <div className="shell relative grid gap-x-16 gap-y-6 pt-[42svh] lg:grid-cols-[1.55fr_1fr] lg:items-end lg:pt-10">
           <h1 className="display-1 max-w-[14ch]">{hero.title}</h1>
@@ -72,26 +73,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="what-we-do" className="section bg-night lg:flex lg:min-h-svh lg:flex-col lg:justify-center">
-        <div className="shell">
-          <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-            <h2 className="display-2">{portfolio.title}</h2>
-            <p className="lede">{portfolio.intro}</p>
-          </div>
-          <ul className="mt-12 border-b border-line lg:mt-16">
-            {portfolio.items.map((p) => (
-              <li key={p.title}>
-                <Link href={p.href} className="group grid items-center gap-x-16 gap-y-2 border-t border-line py-7 transition-colors hover:bg-deep lg:grid-cols-[1.2fr_1fr_auto] lg:py-9">
-                  <h3 className="text-[clamp(1.35rem,1rem+1.3vw,2.35rem)] font-semibold leading-tight tracking-[-0.03em] transition-transform duration-500 lg:group-hover:translate-x-5">{p.title}</h3>
-                  <p className="max-w-[32rem]">{p.text}</p>
-                  <span className="mt-2 inline-flex items-center gap-2 font-semibold text-blue-text lg:mt-0 lg:pr-5">
-                    <span className="lg:sr-only">{p.action}</span>
-                    <ArrowRight aria-hidden className="size-5 lg:size-8" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+      <section id="what-we-do" className="flex flex-col bg-night pt-16 lg:min-h-svh lg:pt-26">
+        <div className="shell grid gap-x-16 gap-y-4 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+          <h2 className="display-2">{portfolio.title}</h2>
+          <p className="max-w-[38rem] lg:justify-self-end">{portfolio.intro}</p>
+        </div>
+        <ServicePanels />
+        {/* A low blue light, so that the glass has something to catch. */}
+        <div className="mt-12 bg-radial-[60%_160%_at_50%_100%] from-blue/35 to-transparent lg:mt-8">
+          <ClientStrip />
         </div>
       </section>
 
@@ -130,7 +120,7 @@ export default function HomePage() {
         <Image src={photos.shipArriving.src} alt={photos.shipArriving.alt} fill sizes="(min-width: 1024px) 100vw, 170vw" quality={82} className="object-cover object-[72%_40%]" />
         <div aria-hidden className="absolute inset-0 bg-linear-to-t from-night from-24% via-night/75 via-55% to-night/10 lg:from-14% lg:via-night/40 lg:via-45%" />
         <div aria-hidden className="absolute inset-y-0 left-0 hidden w-3/5 bg-linear-to-r from-night/85 to-transparent lg:block" />
-        <div className="shell relative pb-12 pt-[46svh] lg:pb-10 lg:pt-28">
+        <div className="shell relative pb-20 pt-[46svh] lg:pt-28">
           <h2 className="display-2 max-w-[15ch]">{reasons.title}</h2>
           <p className="lede mt-5 max-w-[36rem] text-foam">{reasons.text}</p>
           <Link href="/why-choose-us" className="text-link mt-4 inline-flex min-h-11 items-center gap-2">Why choose us<ArrowRight aria-hidden className="size-4" /></Link>
@@ -143,7 +133,6 @@ export default function HomePage() {
             ))}
           </ul>
         </div>
-        <ClientStrip />
       </section>
 
       <Closing {...closing} />

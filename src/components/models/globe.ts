@@ -10,6 +10,9 @@ const routes = [[18, 112], [52, 104], [86, 118], [128, 108], [168, 116], [212, 1
 
 const onGlobe = (lon: number, lat: number): P3 => [Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad), Math.cos(lat * rad) * Math.cos(lon * rad)];
 
+/** Every land dot as x, y, z, worked out once. */
+const dots = new Float32Array(land.flatMap(([lat, ...lons]) => lons.flatMap((lon) => onGlobe(lon, lat))));
+
 /** The point a given bearing and distance away from Sri Lanka. */
 function away(bearing: number, distance: number): P3 {
   const [lon, lat, b, d] = [home[0] * rad, home[1] * rad, bearing * rad, distance * rad];
@@ -22,8 +25,8 @@ function away(bearing: number, distance: number): P3 {
 export const drawGlobe: Draw = (f) => {
   const { ctx: c, w, h, t, enter } = f;
   const wide = w > 900;
-  const R = wide ? Math.min(h * 0.6, w * 0.36) : Math.min(w * 0.52, h * 0.3);
-  const [cx, cy] = wide ? [w * 0.6, h * 0.47] : [w * 0.54, h * 0.25];
+  const R = wide ? Math.min(h * 0.435, w * 0.3) : Math.min(w * 0.44, h * 0.25);
+  const [cx, cy] = wide ? [w * 0.6, h * 0.53] : [w * 0.54, h * 0.28];
   const lon0 = (home[0] - 4 + Math.sin(t * 0.09) * 7 - f.tilt.x * 6) * rad;
   const lat0 = (home[1] - 7 + f.tilt.y * 4) * rad;
   const turn = ([x, y, z]: P3): P3 => {
@@ -42,7 +45,7 @@ export const drawGlobe: Draw = (f) => {
   air.addColorStop(0.25, ink("blue", 0.16 * enter));
   air.addColorStop(1, ink("blue", 0));
   c.fillStyle = air;
-  c.fillRect(0, 0, w, h);
+  c.fillRect(cx - R * 1.3, cy - R * 1.3, R * 2.6, R * 2.6);
   const body = c.createRadialGradient(cx - R * 0.45, cy - R * 0.55, R * 0.1, cx, cy, R);
   body.addColorStop(0, ink("line"));
   body.addColorStop(0.5, ink("shelf"));
@@ -68,23 +71,24 @@ export const drawGlobe: Draw = (f) => {
   for (let a = 0; a < 360; a += 15) arc((k) => onGlobe(a, mix(-85, 85, k)), 36);
   for (let b = -75; b <= 75; b += 15) arc((k) => onGlobe(k * 360, b), 80);
 
-  const size = R * 0.0074;
   // Dots of similar brightness are filled together, which is much faster than one by one.
+  const size = R * 0.0051;
   const shades = Array.from({ length: 8 }, () => new Path2D());
-  for (const [lat, ...lons] of land) {
-    for (const lon of lons) {
-      const p = onGlobe(lon, lat);
-      const [x, y, z] = turn(p);
-      if (z < 0.04) continue;
-      // Land catches a little light on the side that faces the coming sunrise.
-      const lit = clamp(0.5 - x * 0.35 + y * 0.35);
-      const show = ramp(enter * 1.5 - (1 - z) * 0.5, 0, 1);
-      const shade = shades[Math.min(7, Math.floor((0.42 + lit * 0.58) * show * 8))];
-      const r = Math.max(0.8, size * (0.45 + z * 0.75));
-      const [px, py] = [cx + x * R, cy - y * R];
-      shade.moveTo(px + r, py);
-      shade.arc(px, py, r, 0, TAU);
-    }
+  const [sinLon, cosLon, sinLat, cosLat] = [Math.sin(lon0), Math.cos(lon0), Math.sin(lat0), Math.cos(lat0)];
+  for (let i = 0; i < dots.length; i += 3) {
+    const depth = dots[i] * sinLon + dots[i + 2] * cosLon;
+    const z = dots[i + 1] * sinLat + depth * cosLat;
+    if (z < 0.03) continue;
+    const x = dots[i] * cosLon - dots[i + 2] * sinLon;
+    const y = dots[i + 1] * cosLat - depth * sinLat;
+    // Land catches a little light on the side that faces the coming sunrise.
+    const lit = clamp(0.5 - x * 0.35 + y * 0.35);
+    const show = ramp(enter * 1.5 - (1 - z) * 0.5, 0, 1);
+    const shade = shades[Math.min(7, Math.floor((0.46 + lit * 0.54) * show * 8))];
+    const r = Math.max(0.7, size * (0.42 + z * 0.78));
+    const [px, py] = [cx + x * R, cy - y * R];
+    shade.moveTo(px + r, py);
+    shade.arc(px, py, r, 0, TAU);
   }
   shades.forEach((shade, i) => {
     c.fillStyle = ink("mist", (i + 0.5) / 8);
@@ -97,7 +101,7 @@ export const drawGlobe: Draw = (f) => {
     const angle = distance * rad;
     const at = (k: number): P3 => {
       const [a, b] = [Math.sin((1 - k) * angle) / Math.sin(angle), Math.sin(k * angle) / Math.sin(angle)];
-      const lift = 1 + 0.42 * Math.sin(k * Math.PI);
+      const lift = 1 + 0.46 * Math.sin(k * Math.PI);
       return [(start[0] * a + end[0] * b) * lift, (start[1] * a + end[1] * b) * lift, (start[2] * a + end[2] * b) * lift];
     };
     const seen = (p: P3) => {
@@ -113,13 +117,14 @@ export const drawGlobe: Draw = (f) => {
       if (!seen(a) || !seen(b)) continue;
       const near = ramp(k1, 0.72, 0.92);
       const tail = k1 <= head ? clamp(1 - (head - k1) / 0.4) : 0;
-      line(c, [put(a), put(b)], arrival(near, 0.42 + tail * 0.58), 1.4 + tail * 2.4);
+      line(c, [put(a), put(b)], arrival(near, 0.5 + tail * 0.5), 1.3 + tail * 2.4);
     }
     if (head < 1 && enter === 1 && seen(at(head))) {
       const q = put(at(head));
       const near = ramp(head, 0.72, 0.92);
-      dot(c, q, R * 0.012, arrival(near));
-      dot(c, q, R * 0.005, ink("foam"));
+      glow(c, q, R * 0.05, near > 0.5 ? "teal" : "blue", 0.6);
+      dot(c, q, R * 0.014, arrival(near));
+      dot(c, q, R * 0.006, ink("foam"));
     }
   });
 
@@ -135,5 +140,5 @@ export const drawGlobe: Draw = (f) => {
   c.fillStyle = ink("teal", 0.85);
   c.fill();
   c.restore();
-  label(f, "Sri Lanka", [q[0], q[1] + R * 0.11], { alpha: enter, back: "deep" });
+  label(f, "Sri Lanka", [q[0], q[1] + R * 0.125], { alpha: enter, back: "deep" });
 };

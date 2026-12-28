@@ -61,7 +61,7 @@ export function StageHeader({ drawing, label, stages = [], layout, children }: P
             <div className="mt-7">{list}</div>
           </div>
         </div>
-        <MotionToggle className="absolute bottom-4 right-8 max-lg:hidden" />
+        <MotionToggle className="absolute bottom-4 right-[clamp(1.25rem,4.5vw,5.5rem)] max-lg:hidden" />
       </section>
     );
   }
@@ -70,7 +70,7 @@ export function StageHeader({ drawing, label, stages = [], layout, children }: P
       <div className="shell relative z-10 pt-6 lg:pt-[3svh]">{children}</div>
       <div className="relative min-h-[19rem] grow lg:absolute lg:inset-0 lg:min-h-0">{model}</div>
       <div className={cn("shell relative z-10 lg:mt-auto", layout === "bottom" ? "pb-20 lg:pb-[4.75rem]" : "hidden")}>{list}</div>
-      <MotionToggle className="absolute bottom-4 right-5 z-10 lg:right-8" />
+      <MotionToggle className="absolute bottom-4 right-[clamp(1.25rem,4.5vw,5.5rem)] z-10" />
     </section>
   );
 }

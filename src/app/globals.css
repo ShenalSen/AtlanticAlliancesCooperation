@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* The night crossing. Blue is the journey overseas, teal is Sri Lanka. Values and contrast: DESIGN.md. */
+@theme {
+  --color-night: #07111f;
+  --color-deep: #0d1b2e;
+  --color-shelf: #15283f;
+  --color-line: #25405f;
+  --color-edge: #5f7896;
+  --color-foam: #eaf1f8;
+  --color-mist: #a9bacd;
+  --color-blue: #00aeff;
+  --color-teal: #20b0b2;
+  --color-blue-text: #6cc8ff;
+  --color-teal-text: #5ed1cf;
+  --color-danger: #ff9b8f;
+
+  --font-sans: var(--font-source), ui-sans-serif, system-ui, sans-serif;
+  --font-head: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --radius-panel: 6px;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html { color-scheme: dark; background: var(--color-night); scroll-padding-top: 6rem; }
+  body {
+    background: var(--color-night);
+    color: var(--color-mist);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { color: var(--color-foam); font-family: var(--font-head); text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-blue); color: var(--color-night); }
+  :focus-visible { outline: 3px solid var(--color-foam); outline-offset: 3px; }
+  .on-light :focus-visible { outline-color: var(--color-night); }
+  button:not(:disabled) { cursor: pointer; }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 130rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 5.5rem);
+}
+@utility section { padding-block: clamp(4rem, 7vw, 7.5rem); }
+
+/* The first section fills the window and runs behind the floating menu bar, which takes the top 5.5rem. */
+@utility first-screen { min-height: 100svh; padding-top: 5.5rem; }
+
+/* Glass: a tint, a bright top edge and blur. Use it only where something lies behind it. */
+@utility glass {
+  background: linear-gradient(160deg, rgb(234 241 248 / 0.13), rgb(234 241 248 / 0.03) 45%), rgb(13 27 46 / 0.62);
+  border: 1px solid rgb(234 241 248 / 0.17);
+  box-shadow: inset 0 1px 0 rgb(234 241 248 / 0.16), 0 18px 40px -24px rgb(0 0 0 / 0.7);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+/* The lit state of something inside glass, such as the current menu item. */
+@utility glass-lit {
+  background: linear-gradient(160deg, rgb(234 241 248 / 0.26), rgb(234 241 248 / 0.1));
+  box-shadow: inset 0 0 0 1px rgb(234 241 248 / 0.2), inset 0 1px 0 rgb(234 241 248 / 0.3);
+}
+
+@utility display-1 {
+  font-size: clamp(2.05rem, min(1rem + 3.3vw, 8.4svh), 4.5rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+/* Main heading of inner pages. */
+@utility display-page {
+  font-size: clamp(1.9rem, min(1rem + 2.5vw, 6.6svh), 3.5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+}
+@utility display-2 {
+  font-size: clamp(1.65rem, 1.1rem + 1.75vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+@utility display-3 {
+  font-size: clamp(1.125rem, 1.03rem + 0.4vw, 1.4375rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+@utility lede {
+  font-size: clamp(1.0938rem, 1.02rem + 0.28vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.text-link {
+  color: var(--color-blue-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+}
+.text-link:hover { color: var(--color-foam); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .marquee-track { animation: marquee 46s linear infinite; }
+  .settle { animation: settle 0.9s var(--d, 0.1s) cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}
+/* The pause control stops everything that loops. */
+html[data-motion="paused"] .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes settle { from { opacity: 0; transform: translateY(14px); } }
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--color-shelf); backdrop-filter: none; }
+}
+
+@media print {
+  html, body { background: #fff; color: #000; }
+  h1, h2, h3, p, li, a, dt, dd { color: #000 !important; }
+  canvas, nav, [data-needs-js] { display: none !important; }
+}
+
+/* Shipment journey: on small screens only the current stage shows its text. Without JavaScript all five are a plain list. */
+.journey-text { transition: opacity 0.35s; }
+@media (width < 64rem) { .journey-off .journey-text { opacity: 0; visibility: hidden; } }
+@media (scripting: none) {
+  .journey { height: auto !important; }
+  .journey-stage { position: static; height: auto; padding-block: 3rem; }
+  .journey-stage ol { display: grid; gap: 2rem; }
+  .journey-stage ol > li { grid-area: auto; }
+  .journey-off .journey-text { opacity: 1; visibility: visible; }
+}
+
+/* Long text on the policy pages. */
+.prose-legal > * + * { margin-top: 1rem; }
+.prose-legal h2 { margin-top: 2.5rem; font-size: 1.3125rem; font-weight: 600; }
+.prose-legal ul { list-style: disc; padding-left: 1.25rem; }
+.prose-legal li + li { margin-top: 0.4rem; }
+.prose-legal strong { color: var(--color-foam); font-weight: 600; }

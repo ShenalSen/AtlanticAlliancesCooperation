@@ -1,0 +1,14 @@
+/** Stock photos, darkened and cooled as DESIGN.md asks. None shows the company's own property. Each is used once. */
+export type SitePhoto = { src: string; width: number; height: number; alt: string; author: string | null; source: string; licence: string };
+
+const licence = "Unsplash Licence";
+// TO CONFIRM: the photographers. The files came from Unsplash's image server, which does not name them.
+export const photos = {
+  shipArriving: { src: "/images/photos/ship-arriving.jpg", width: 2400, height: 1602, alt: "A container ship guided by tugs towards a port, seen from above", author: null, source: "https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4", licence },
+  warehouseShelves: { src: "/images/photos/warehouse-shelves.jpg", width: 2400, height: 1597, alt: "Wrapped pallets on tall warehouse shelves", author: null, source: "https://images.unsplash.com/photo-1587293852726-70cdb56c2866", licence },
+  portAerial: { src: "/images/photos/port-aerial.jpg", width: 2200, height: 1467, alt: "Rows of stacked containers and cranes at a port, seen from above", author: null, source: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3", licence },
+  aircraftApron: { src: "/images/photos/aircraft-apron.jpg", width: 2200, height: 1467, alt: "A large aircraft facing the camera outside an airport terminal", author: null, source: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1", licence },
+  warehouseAisle: { src: "/images/photos/warehouse-aisle.jpg", width: 1500, height: 2000, alt: "A long warehouse aisle between tall shelves", author: null, source: "https://images.unsplash.com/photo-1553413077-190dd305871c", licence },
+  shipAtBerth: { src: "/images/photos/ship-at-berth.jpg", width: 2200, height: 1467, alt: "A loaded container ship beside port cranes", author: null, source: "https://images.unsplash.com/photo-1578575437130-527eed3abbec", licence },
+  wingClouds: { src: "/images/photos/wing-clouds.jpg", width: 2200, height: 1461, alt: "An aircraft wing above evening clouds", author: null, source: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05", licence },
+} satisfies Record<string, SitePhoto>;

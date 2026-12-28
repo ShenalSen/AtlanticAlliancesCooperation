@@ -34,13 +34,20 @@ Rules:
 - No pure black background and no pure white body text. Both feel harsh.
 - Raise a panel by making it lighter, not by adding a shadow.
 - Use blue and teal in small amounts. If everything glows, nothing stands out.
-- One full-width light section (`foam` background, `night` text) is allowed on Home and About Us, to give the eye a rest.
+- One full-width light section (`foam` background, `night` text) is used on About Us, to give the eye a rest.
 - The site is dark by design. Set `color-scheme: dark` so scrollbars and form controls match. No light/dark switch in the first version.
+
+### Glass (asked for by the owner)
+- Glass is a dark tint, a bright top edge and blur. It is defined once, as `glass` in `globals.css`, with `glass-lit` for the chosen item.
+- Used for: the floating menu bar and its dropdown, choices beside a drawing, panels on photos, the client strip, the form and second buttons.
+- Use it only where something lies behind it. On a plain background it looks like a grey box.
+- Text on glass is `foam`. Visitors who ask their device for less transparency get solid panels.
 
 ## 3. Type
 
 - **Headings:** Montserrat, weight 600. It is the profile's typeface and suits the rounded logo lettering.
-- **Body:** Source Sans 3, weight 400, at least 17px, line height 1.6. If light text looks thin on dark, use weight 450.
+- **Body:** Source Sans 3, weight 400, 17px, line height 1.6. Smaller text is never below 15px, except the second line of the logo.
+- **Sizes** are defined once in `globals.css`: `display-1` (home, up to 72px), `display-page` (up to 56px), `display-2` (up to 48px), `display-3` (up to 23px) and `lede` (up to 20px). The owner asked for restrained sizes, so do not raise them. If light text looks thin on dark, use weight 450.
 - Host the fonts with the site (`next/font`).
 - Headings in normal sentence case, not the profile's wide capitals. Keep text lines under about 70 characters.
 
@@ -57,7 +64,7 @@ The full logo is too tall for a menu bar. Never put it in a white box, recolour 
 ## 5. Layout
 
 - Use the full width: maximum about 2080px, side padding `clamp(1.25rem, 4.5vw, 5.5rem)`.
-- **On desktop, the top section of each main page fills the window below the menu exactly**, so the next section is never cut in half. Contact and policy pages go straight to their content.
+- **On desktop, the top section of each main page fills the window exactly and runs behind the floating menu bar**, so the next section is never cut in half. Contact and policy pages go straight to their content.
 - Sections that tell one idea should also be at least one screen tall on desktop.
 - No empty areas. Fill space with a useful drawing, photo or larger type, not decoration.
 - Vary the layout from section to section. Avoid row after row of equal cards.
@@ -77,12 +84,12 @@ Large animated line drawings on canvas, light lines on the dark background. Each
 | Customs clearance | Sheets of paper line up with a container, then a gate opens and the line turns teal | Why documents matter |
 | Storage and delivery | A warehouse seen in outline; cartons go to shelves, then out along streets to doors | Storage, transport and door-to-door |
 | Products | Each product drawn as a turning wire model | What can be sourced |
-| About Us | Two arcs, global and local, meeting | The tagline |
+| About Us | Many lines from across the world meet at one point and spread out in Sri Lanka | The tagline |
 | Why Choose Us | Five strands woven into one rope | Five reasons, one company |
 
 The globe must not suggest real routes. Until source countries are confirmed, start the arcs beyond the horizon and add no place names except Sri Lanka.
 
-Each drawing plays in up to three stages that match the text beside it. Selecting a line of text plays that stage.
+Each drawing plays in stages that match the text beside it. Selecting a line of text plays that stage.
 
 ## 7. Motion
 
@@ -105,9 +112,10 @@ Each drawing plays in up to three stages that match the text beside it. Selectin
 - **Main button:** `blue` fill, `night` text. **Second button:** `edge` outline, `foam` text.
 - **Focus ring:** 3px `foam`, with a gap, visible on every background.
 - **Form fields:** `shelf` fill, `edge` border, label always above. Errors use `danger`, an icon and words.
-- **Cookie button:** 48px round, bottom left, `teal` with a `night` cookie icon and a `foam` ring. It must not cover text at any screen size.
+- **Cookie button:** 48px round, bottom left, `shelf` (dark blue) with an off-white cookie drawn in lines. It must not cover text on the first screen on desktop.
+- **Client strip:** one glass strip over a photo, with no visible heading. All logos in `foam`, so they read as one set.
 - **Tap targets:** at least 44px.
 
 ## 10. Avoid
 
-Purple-blue gradients, neon glow on everything, glass panels, floating blobs, star fields, decorative slashes, small capital labels above every heading, equal rows of icon cards, and counters with invented numbers.
+Purple-blue gradients, neon glow on everything, glass on plain backgrounds, floating blobs, star fields, decorative slashes, small capital labels above every heading, equal rows of icon cards, and counters with invented numbers.

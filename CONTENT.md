@@ -15,6 +15,26 @@ Source: `Context/Atlantic_profile_draft_01.pdf` (9 pages, titled "draft 01"). **
 | Website domain | www.atlanticaliances.com | Confirmed |
 | Business hours | Monday to Friday, 9.00 AM to 5.30 PM | Confirmed |
 | Social media | Use dummy links | can be provided later |
+| Experience | 6+ years | Confirmed by the owner |
+| Shipments | 500+ | Confirmed by the owner |
+| Clients | 200+ | Confirmed by the owner |
+| Delivery time | 12 to 14 days, by sea or air, from anywhere | Confirmed by the owner. Show it as the usual time, and say the quote confirms it |
+| Licence | The company holds a freight forwarding licence | Confirmed by the owner. Number not supplied |
+| Freight | Sea and air. Full containers (FCL) and shared containers (LCL) | Confirmed by the owner |
+| Trade | Import and export | Confirmed by the owner |
+| Sources from | Anywhere in the world | Confirmed by the owner |
+
+## Vision and mission (drafts, waiting for the company's approval)
+
+The owner asked for suitable wording. Drafted from the profile:
+- **Vision:** To be the company that businesses in Sri Lanka trust to connect them with the world.
+- **Mission:** To bring quality products to local markets through reliable sourcing, fair costs and clear communication, and to build partnerships that last.
+
+## Clients shown on the website
+
+Named by the owner, shown as a logo strip: Macksons, Macktiles Lanka, Diamond Best Foods, Suleco (Pvt) Ltd, GRF Holdings (Pvt) Ltd, Multilac, DSI Supersport, Zoomtech.lk, Siegman Electric, Mans Lanka Private Limited.
+
+The logo files were cut from the owner's screenshots and redrawn in one colour. Replace them with originals when available, and make sure each client agrees to be shown.
 
 ## Supplied copy, by profile page
 
@@ -74,12 +94,12 @@ The profile calls these "commodities we can support with". Say the company can h
 
 ## Do not claim
 
-These are not in the profile:
-- Countries, ports or routes the company works with. The world map on page 7 is a stock background, not a list of locations.
-- Numbers of any kind: years, shipments, clients, partners, staff or delivery times.
+Not in the profile and not confirmed by the owner:
+- Named countries, ports or routes. The world map on page 7 is a stock background, not a list of locations.
+- Numbers other than those in the table above.
 - Offices, warehouses, vehicles or equipment of its own.
-- Licences, memberships, certificates or awards.
-- Client names, testimonials or case studies.
+- Memberships, certificates or awards, or a licence number.
+- Testimonials, case studies, or clients other than those listed.
 - Any link to another company.
 
 ## Questions for the owner

@@ -107,7 +107,7 @@ Each drawing plays in stages that match the text beside it. Selecting a line of 
 - Prefer real company photos. Otherwise use licensed stock with dark or night scenes: ports at dusk, ships at sea, aircraft at night.
 - Give them one treatment: slightly darkened, cool tone, with a `night` gradient where text sits on top.
 - The profile's pictures are mostly about 735px wide and their licences are unknown. **Do not use them.**
-- A photo must show what the words beside it say. Photos that stand next to each other share one blue tone, so that no single colour, such as orange, breaks the palette.
+- A photo must show what the words beside it say. Keep its own colours and lay a light see-through blue over it, about a quarter strength. Do not recolour a photo entirely in blue: the owner found that artificial.
 - Never present stock photos as the company's own staff, vehicles or buildings. Avoid large logos of other companies.
 - Use each photo once. Record author, licence and source for `/image-credits`.
 

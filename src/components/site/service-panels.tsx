@@ -42,6 +42,8 @@ export function ServicePanels() {
                   style={{ objectPosition: position }}
                 />
               </div>
+              {/* A light see-through blue ties the photos to the palette and leaves their own colours visible. */}
+              <span aria-hidden className="absolute inset-0 bg-line/30" />
               <span aria-hidden className="absolute inset-0 bg-linear-to-t from-night/75 to-transparent to-55%" />
               <div className={cn("glass relative w-full rounded-2xl p-5 transition-colors duration-500 lg:p-6", on && "lg:border-foam/40")}>
                 <div className="flex items-center justify-between gap-4">

@@ -1,4 +1,4 @@
-/** Stock photos. Most are darkened and cooled as DESIGN.md asks; those on About Us keep their own colours. None shows the company's own property. Each is used once. */
+/** Stock photos. Most are darkened and cooled as DESIGN.md asks; those on About Us and in the home page panels keep their own colours. None shows the company's own property. Each is used once. */
 export type SitePhoto = { src: string; width: number; height: number; alt: string; author: string | null; source: string; licence: string };
 
 const licence = "Unsplash Licence";
@@ -16,7 +16,7 @@ export const photos = {
   handshake: { src: "/images/photos/handshake.jpg", width: 1800, height: 1202, alt: "Two people shaking hands", author: null, source: "https://images.unsplash.com/photo-1521791136064-7986c2920216", licence },
   shipLoaded: { src: "/images/photos/ship-loaded.jpg", width: 2000, height: 1333, alt: "A fully loaded container ship at sea", author: null, source: "https://images.unsplash.com/photo-1605745341112-85968b19335b", licence },
   aircraftClimbing: { src: "/images/photos/aircraft-climbing.jpg", width: 2000, height: 1333, alt: "An aircraft climbing through clouds, seen from below", author: null, source: "https://images.unsplash.com/photo-1570710891163-6d3b5c47248b", licence },
-  portCranes: { src: "/images/photos/port-cranes.jpg", width: 2000, height: 1335, alt: "Cranes working over stacked containers at a port at night", author: null, source: "https://images.unsplash.com/photo-1511578194003-00c80e42dc9b", licence },
-  lorryRoad: { src: "/images/photos/lorry-blue.jpg", width: 1800, height: 1200, alt: "A lorry on an open road below mountains and storm clouds", author: null, source: "https://images.unsplash.com/photo-1473445730015-841f29a9490b", licence },
-  supplierFloor: { src: "/images/photos/factory-floor.jpg", width: 2000, height: 1335, alt: "A factory floor with finished goods packed in boxes", author: null, source: "https://images.unsplash.com/photo-1589792923962-537704632910", licence },
+  portCranes: { src: "/images/photos/port-cranes-colour.jpg", width: 2000, height: 1335, alt: "Cranes working over stacked containers at a port at night", author: null, source: "https://images.unsplash.com/photo-1511578194003-00c80e42dc9b", licence },
+  lorryRoad: { src: "/images/photos/lorry-mono.jpg", width: 1800, height: 1200, alt: "A lorry on an open road below mountains and storm clouds", author: null, source: "https://images.unsplash.com/photo-1473445730015-841f29a9490b", licence },
+  supplierFloor: { src: "/images/photos/factory-colour.jpg", width: 2000, height: 1335, alt: "A factory floor with finished goods packed in boxes", author: null, source: "https://images.unsplash.com/photo-1589792923962-537704632910", licence },
 } satisfies Record<string, SitePhoto>;

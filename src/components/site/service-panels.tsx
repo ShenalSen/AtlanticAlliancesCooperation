@@ -9,9 +9,9 @@ import { photos } from "@/content/images";
 import { cn } from "@/lib/utils";
 
 const looks = [
-  { photo: photos.portNight, position: "50% 50%" },
-  { photo: photos.lorryStorm, position: "40% 50%" },
-  { photo: photos.workshopSparks, position: "58% 45%" },
+  { photo: photos.portCranes, position: "70% 50%" },
+  { photo: photos.lorryRoad, position: "40% 50%" },
+  { photo: photos.supplierFloor, position: "58% 50%" },
 ];
 
 /** Three photo panels. On wide screens one is open, and pointing at or tabbing to another opens that one instead. */

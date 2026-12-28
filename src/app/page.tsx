@@ -43,7 +43,7 @@ export default function HomePage() {
 
       <section className="first-screen relative flex flex-col justify-end overflow-hidden bg-night">
         <HeroGlobe />
-        <div aria-hidden className="absolute inset-0 bg-linear-to-t from-night from-22% via-night/80 via-46% to-transparent to-62% lg:from-16% lg:via-night/65 lg:via-36% lg:to-60%" />
+        <div aria-hidden className="absolute inset-0 bg-linear-to-t from-night from-22% via-night/80 via-46% to-transparent to-62% lg:from-14% lg:via-night/65 lg:via-31% lg:to-48%" />
         <div aria-hidden className="absolute inset-y-0 left-0 hidden w-[48%] bg-linear-to-r from-night/85 via-night/50 to-transparent lg:block" />
         <div className="shell relative grid gap-x-16 gap-y-6 pt-[42svh] lg:grid-cols-[1.55fr_1fr] lg:items-end lg:pt-10">
           <h1 className="display-1 max-w-[14ch]">{hero.title}</h1>

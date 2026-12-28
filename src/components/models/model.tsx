@@ -33,6 +33,8 @@ export function Model({ draw, label, stages, value, className }: Props) {
   const still = useMotionPaused() || !!reduced;
   const clock = useRef({ time: 0, enter: 0, ambient: 0 });
   const tilt = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
+  /** Pixels drawn for each pixel of layout. Starts sharp and drops only if the device cannot keep up. */
+  const sharpness = useRef(2);
   const report = useEffectEvent((stage: number) => stages?.onChange(stage));
   const seconds = stages?.seconds ?? 1;
   const count = stages?.count ?? 1;
@@ -61,17 +63,32 @@ export function Model({ draw, label, stages, value, className }: Props) {
       ctx.lineCap = ctx.lineJoin = "round";
       draw({ ctx, w, h, t: now.ambient + 4, stage: Math.floor(at / seconds), p: (at % seconds) / seconds, value: value?.get() ?? 0, enter: 1 - (1 - k) ** 3, tilt: tilt.current, font });
     };
-    const resize = new ResizeObserver(([entry]) => {
-      w = entry.contentRect.width;
-      h = entry.contentRect.height;
-      const ratio = Math.min(window.devicePixelRatio || 1, w > 1200 ? 1.5 : 2);
+    const fit = () => {
+      const ratio = Math.min(window.devicePixelRatio || 1, sharpness.current);
       canvas.width = Math.round(w * ratio);
       canvas.height = Math.round(h * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       paint();
+    };
+    const resize = new ResizeObserver(([entry]) => {
+      w = entry.contentRect.width;
+      h = entry.contentRect.height;
+      fit();
     });
     resize.observe(canvas);
+    let [slow, counted] = [0, 0];
     const loop = (time: number) => {
+      // Every 50 frames: if most took longer than 1/40 of a second, draw with fewer pixels.
+      // Counting starts after the opening, so that a busy page load is not mistaken for a slow device.
+      const settled = clock.current.enter === 1;
+      if (settled && time - last > 25) slow++;
+      if (settled && ++counted === 50) {
+        if (slow > 25 && sharpness.current > 1 && window.devicePixelRatio > 1) {
+          sharpness.current -= 0.5;
+          fit();
+        }
+        [slow, counted] = [0, 0];
+      }
       const dt = Math.min((time - (last || time)) / 1000, 0.05);
       last = time;
       const now = clock.current;

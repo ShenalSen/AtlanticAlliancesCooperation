@@ -60,7 +60,7 @@ Use current stable versions and read their current documentation before coding. 
 
 The profile gives each service one sentence. Related services therefore share a page, so that no page is thin or padded. All seven service names stay visible in the menu, on `/services` and in the footer.
 
-The profile has no vision, mission, values, process, history or team. **Do not create them.** If the company supplies a vision and mission, they belong on About Us, not on a page of their own.
+The profile has no values, process, history or team. **Do not create them.** The vision and mission on About Us are drafts the owner asked for (see `CONTENT.md`).
 
 ### Menu
 Services (dropdown), Products, About Us, Why Choose Us, and a **Contact Us** button. The menu bar stays at the top while scrolling.
@@ -74,7 +74,7 @@ Logo, one-line description, pages, services, contact details, Privacy Policy, Co
 2. **What we do:** the three portfolio areas: International Importing, Logistics Solutions, Global Sourcing.
 3. **The shipment journey:** source, freight, customs, storage, delivery. Each stage links to its service page.
 4. **Products preview:** a few items and a link to all nine.
-5. **Why choose us preview:** two or three reasons and a link.
+5. **Why choose us preview:** two or three reasons and a link, with the client strip.
 6. **Closing call to action.**
 
 Home may summarise. Inner pages must not repeat each other's sections, drawings or photos.

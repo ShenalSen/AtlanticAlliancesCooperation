@@ -15,8 +15,8 @@ export const metadata = pageMetadata({
 export default function WhyPage() {
   return (
     <>
-      <StageHeader drawing="rope" label={why.model} stages={why.stages} layout="bottom">
-        <PageTitle crumbs={[{ label: "Why Choose Us" }]} title={why.title} lede={why.lede} />
+      <StageHeader drawing="bridge" label={why.model} stages={why.stages} layout="bottom">
+        <PageTitle crumbs={[{ label: "Why Choose Us" }]} title={why.title} lede={why.lede} className="[&>h1]:lg:max-w-none [&>p]:lg:max-w-none" />
       </StageHeader>
 
       <section className="section bg-deep">

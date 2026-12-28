@@ -7,6 +7,7 @@ import { HeroGlobe } from "@/components/site/hero";
 import { Journey } from "@/components/site/journey";
 import { JsonLd } from "@/components/site/json-ld";
 import { MotionToggle } from "@/components/site/motion-toggle";
+import { ServicePanels } from "@/components/site/service-panels";
 import { Button } from "@/components/ui/button";
 import { closing, hero, portfolio, reasons } from "@/content/home";
 import { photos } from "@/content/images";
@@ -72,27 +73,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="what-we-do" className="section bg-night lg:flex lg:min-h-svh lg:flex-col lg:justify-center">
-        <div className="shell">
-          <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-            <h2 className="display-2">{portfolio.title}</h2>
-            <p className="lede">{portfolio.intro}</p>
-          </div>
-          <ul className="mt-12 border-b border-line lg:mt-16">
-            {portfolio.items.map((p) => (
-              <li key={p.title}>
-                <Link href={p.href} className="group grid items-center gap-x-16 gap-y-2 border-t border-line py-7 transition-colors hover:bg-deep lg:grid-cols-[1.2fr_1fr_auto] lg:py-9">
-                  <h3 className="text-[clamp(1.35rem,1rem+1.3vw,2.35rem)] font-semibold leading-tight tracking-[-0.03em] transition-transform duration-500 lg:group-hover:translate-x-5">{p.title}</h3>
-                  <p className="max-w-[32rem]">{p.text}</p>
-                  <span className="mt-2 inline-flex items-center gap-2 font-semibold text-blue-text lg:mt-0 lg:pr-5">
-                    <span className="lg:sr-only">{p.action}</span>
-                    <ArrowRight aria-hidden className="size-5 lg:size-8" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+      <section id="what-we-do" className="flex flex-col bg-night pb-14 pt-16 lg:min-h-svh lg:pb-20 lg:pt-26">
+        <div className="shell grid gap-x-16 gap-y-4 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+          <h2 className="display-2">{portfolio.title}</h2>
+          <p className="max-w-[38rem] lg:justify-self-end">{portfolio.intro}</p>
         </div>
+        <ServicePanels />
       </section>
 
       <Journey />

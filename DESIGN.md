@@ -42,6 +42,7 @@ Rules:
 - Used for: the floating menu bar and its dropdown, choices beside a drawing, panels on photos, the client strip, the form and second buttons.
 - Use it only where something lies behind it. On a plain background it looks like a grey box.
 - `liquid` is a clearer version with bright rims and a highlight that follows the pointer. It is used once, for Import and Export on the sourcing page. It needs a strong photo behind it.
+- On the home page, "Three things we do for you" is a row of photo panels. The one pointed at opens and the others make room.
 - Text on glass is `foam`. Visitors who ask their device for less transparency get solid panels.
 
 ## 3. Type

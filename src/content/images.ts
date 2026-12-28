@@ -14,4 +14,6 @@ export const photos = {
   sigiriya: { src: "/images/photos/sigiriya-rock.jpg", width: 2400, height: 1600, alt: "Sigiriya rock rising above misty forest in Sri Lanka", author: null, source: "https://images.unsplash.com/photo-1588598198321-9735fd52455b", licence },
   earthLights: { src: "/images/photos/earth-lights.jpg", width: 1800, height: 1198, alt: "City lights on the night side of the Earth, seen from space", author: null, source: "https://images.unsplash.com/photo-1451187580459-43490279c0fa", licence },
   handshake: { src: "/images/photos/handshake.jpg", width: 1800, height: 1202, alt: "Two people shaking hands", author: null, source: "https://images.unsplash.com/photo-1521791136064-7986c2920216", licence },
+  shipLoaded: { src: "/images/photos/ship-loaded.jpg", width: 2000, height: 1333, alt: "A fully loaded container ship at sea", author: null, source: "https://images.unsplash.com/photo-1605745341112-85968b19335b", licence },
+  aircraftClimbing: { src: "/images/photos/aircraft-climbing.jpg", width: 2000, height: 1333, alt: "An aircraft climbing through clouds, seen from below", author: null, source: "https://images.unsplash.com/photo-1570710891163-6d3b5c47248b", licence },
 } satisfies Record<string, SitePhoto>;

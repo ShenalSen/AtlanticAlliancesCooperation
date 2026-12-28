@@ -125,8 +125,8 @@ export const about = {
 
 export const why = {
   title: "Five reasons, one company",
-  lede: "Each one matters by itself. Together they make importing simpler for you.",
-  model: "Five strands lie apart on the left, then twist together into one strong rope on the right. The strand being read is lit.",
+  lede: "We are the bridge between suppliers abroad and your business. These five things hold it up.",
+  model: "A bridge grows across the sea from suppliers abroad to Sri Lanka. Each reason raises one tower with its cables, and a lorry drives on to it. At the end it reaches the far shore.",
   stages: [
     { title: "Reliable global network", text: "Strong connections with international partners we trust." },
     { title: "End-to-end solutions", text: "Importing, freight forwarding and logistics from one company." },

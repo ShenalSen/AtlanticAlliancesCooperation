@@ -87,7 +87,7 @@ Large animated line drawings on canvas, light lines on the dark background. Each
 | Storage and delivery | A warehouse seen in outline; cartons go to shelves, then out along streets to doors | Storage, transport and door-to-door |
 | Products | Each product drawn as a turning wire model | What can be sourced |
 | About Us | Many lines from across the world meet at one point and spread out in Sri Lanka | The tagline |
-| Why Choose Us | Five strands woven into one rope | Five reasons, one company |
+| Why Choose Us | A bridge built in five parts, each above its card, with a lorry crossing from suppliers abroad to Sri Lanka | The company is the bridge, and five reasons hold it up |
 
 The globe must not suggest real routes. Until source countries are confirmed, start the arcs beyond the horizon and add no place names except Sri Lanka.
 

@@ -2,19 +2,19 @@
 
 import { useState, type ReactNode } from "react";
 import { drawArcs } from "@/components/models/arcs";
+import { drawBridge } from "@/components/models/bridge";
 import { drawClearance } from "@/components/models/clearance";
 import { drawDispatch } from "@/components/models/dispatch";
 import type { Draw } from "@/components/models/draw";
 import { drawMatching } from "@/components/models/matching";
 import { Model } from "@/components/models/model";
-import { drawRope } from "@/components/models/rope";
 import { cn } from "@/lib/utils";
 import { MotionToggle } from "./motion-toggle";
 
-const drawings: Record<string, Draw> = { matching: drawMatching, clearance: drawClearance, dispatch: drawDispatch, arcs: drawArcs, rope: drawRope };
+const drawings: Record<string, Draw> = { matching: drawMatching, clearance: drawClearance, dispatch: drawDispatch, arcs: drawArcs, bridge: drawBridge };
 
 type Props = {
-  drawing: "matching" | "clearance" | "dispatch" | "arcs" | "rope";
+  drawing: "matching" | "clearance" | "dispatch" | "arcs" | "bridge";
   label: string;
   stages?: { title: string; text: string }[];
   /** right: text beside the drawing. left: the same, mirrored. bottom: drawing between the title and a row of stages. open: no stages. */

@@ -1,8 +1,8 @@
-import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Closing } from "@/components/site/closing";
 import { PageTitle } from "@/components/site/page-title";
 import { StageHeader } from "@/components/site/stage-header";
+import { TradePanels } from "@/components/site/trade-panels";
 import { sourcing } from "@/content/pages";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -13,26 +13,14 @@ export const metadata = pageMetadata({
 });
 
 export default function SourcingPage() {
-  const { trade, example } = sourcing;
+  const { example } = sourcing;
   return (
     <>
       <StageHeader drawing="matching" label={sourcing.model} stages={sourcing.stages} layout="right">
         <PageTitle crumbs={[{ label: "Services", href: "/services" }, { label: "Sourcing and Trade" }]} title={sourcing.title} lede={sourcing.lede} />
       </StageHeader>
 
-      <section className="grid lg:min-h-[70svh] lg:grid-cols-2">
-        <h2 className="sr-only">{trade.title}</h2>
-        {trade.items.map((d, i) => {
-          const Icon = i ? ArrowUpRight : ArrowDownLeft;
-          return (
-            <div key={d.title} className={`flex flex-col justify-end px-[clamp(1.25rem,4.5vw,5.5rem)] pb-14 pt-16 lg:pb-20 ${i ? "bg-shelf" : "bg-deep"}`}>
-              <Icon aria-hidden strokeWidth={1.1} className={`-ml-4 size-32 lg:-ml-8 lg:size-56 ${i ? "text-teal" : "text-blue"}`} />
-              <h3 className="display-2 mt-6">{d.title}</h3>
-              <p className="lede mt-3 max-w-[34rem]">{d.text}</p>
-            </div>
-          );
-        })}
-      </section>
+      <TradePanels />
 
       <section className="section relative overflow-hidden bg-night">
         <svg aria-hidden viewBox="0 0 900 620" className="absolute -right-24 top-0 h-full max-lg:opacity-40">

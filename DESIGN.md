@@ -34,13 +34,14 @@ Rules:
 - No pure black background and no pure white body text. Both feel harsh.
 - Raise a panel by making it lighter, not by adding a shadow.
 - Use blue and teal in small amounts. If everything glows, nothing stands out.
-- One full-width light section (`foam` background, `night` text) is used on About Us, to give the eye a rest.
+- One full-width light section (`foam` background, `night` text) is used on About Us, to give the eye a rest. A photo lies under the light layer, and the text sits on frosted white (`glass-light`).
 - The site is dark by design. Set `color-scheme: dark` so scrollbars and form controls match. No light/dark switch in the first version.
 
 ### Glass (asked for by the owner)
 - Glass is a dark tint, a bright top edge and blur. It is defined once, as `glass` in `globals.css`, with `glass-lit` for the chosen item.
 - Used for: the floating menu bar and its dropdown, choices beside a drawing, panels on photos, the client strip, the form and second buttons.
 - Use it only where something lies behind it. On a plain background it looks like a grey box.
+- `liquid` is a clearer version with bright rims and a highlight that follows the pointer. It is used once, for Import and Export on the sourcing page. It needs a strong photo behind it.
 - Text on glass is `foam`. Visitors who ask their device for less transparency get solid panels.
 
 ## 3. Type
@@ -68,7 +69,8 @@ The full logo is too tall for a menu bar. Never put it in a white box, recolour 
 - Sections that tell one idea should also be at least one screen tall on desktop.
 - No empty areas. Fill space with a useful drawing, photo or larger type, not decoration.
 - Vary the layout from section to section. Avoid row after row of equal cards.
-- Curves come from the logo's arrows: arc-shaped image edges and path lines. Panels have small corners (6px), and buttons are fully rounded.
+- Photos fill their area edge to edge, or sit in a panel with even corners. Never round only one corner: it looks like a mistake. Curves from the logo's arrows belong in drawings and backgrounds.
+- Panels have even, soft corners, and buttons are fully rounded.
 - Do not reuse The Sailor website's look: no 60-degree stripes, no orange and green, none of its photos or text.
 
 ## 6. One drawing per page

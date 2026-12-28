@@ -31,8 +31,8 @@ export const sourcing = {
   trade: {
     title: "We trade in both directions",
     items: [
-      { title: "Import", text: "We bring products from suppliers abroad to businesses in Sri Lanka. You can ask for something on our product list, or for something new." },
-      { title: "Export", text: "We also handle goods going the other way, from Sri Lanka to buyers overseas. Freight and documents are arranged by the same team." },
+      { title: "Import", text: "We bring products from suppliers abroad to businesses in Sri Lanka. You can ask for something on our product list, or for something new.", href: "/products", action: "See the products" },
+      { title: "Export", text: "We also handle goods going the other way, from Sri Lanka to buyers overseas. Freight and documents are arranged by the same team.", href: "/contact", action: "Ask about exporting" },
     ],
   },
   example: {

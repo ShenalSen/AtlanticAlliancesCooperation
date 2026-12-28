@@ -97,24 +97,32 @@ export default function HomePage() {
 
       <Journey />
 
-      <section className="section bg-night">
-        <div className="shell grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
-          <div className="flex flex-col">
-            <h2 className="display-2">{productsPreview.title}</h2>
-            <p className="lede mt-5 max-w-[28rem]">{productsPreview.text}</p>
-            <Button asChild variant="outline" className="mt-8 self-start"><Link href="/products">See all products</Link></Button>
-            <div className="relative mt-10 min-h-56 grow overflow-hidden rounded-panel lg:rounded-tr-[9rem]">
-              <Image src={photos.warehouseShelves.src} alt={photos.warehouseShelves.alt} fill sizes="(min-width: 1024px) 60vw, 100vw" quality={82} className="object-cover" />
-            </div>
+      <section className="grid bg-night lg:min-h-svh lg:grid-cols-[1fr_1.15fr]">
+        <div className="relative flex min-h-[30rem] flex-col justify-end overflow-hidden">
+          <Image src={photos.warehouseShelves.src} alt={photos.warehouseShelves.alt} fill sizes="(min-width: 1024px) 75vw, 130vw" quality={82} className="object-cover" />
+          <div aria-hidden className="absolute inset-0 bg-linear-to-t from-night from-8% via-night/55 via-45% to-night/10" />
+          <div className="relative px-[clamp(1.25rem,4.5vw,5.5rem)] pb-12 lg:pb-20 min-[130rem]:pl-[calc((100vw-130rem)/2+5.5rem)]">
+            <h2 className="display-2 max-w-[14ch]">{productsPreview.title}</h2>
+            <p className="lede mt-4 max-w-[26rem] text-foam">{productsPreview.text}</p>
+            <Button asChild className="mt-7"><Link href="/products">See all products</Link></Button>
           </div>
-          <dl className="border-b border-line">
-            {productGroups.map((g) => (
-              <div key={g.name} className="grid gap-x-8 gap-y-2 border-t border-line py-6 sm:grid-cols-[1fr_1.6fr]">
-                <dt className="pt-1">{g.name}</dt>
-                <dd><ul>{g.items.map((i) => <li key={i} className="display-3 py-1 font-head text-foam">{i}</li>)}</ul></dd>
-              </div>
-            ))}
-          </dl>
+        </div>
+        <div className="flex flex-col justify-center px-[clamp(1.25rem,4vw,5rem)] py-14 lg:pb-14 lg:pt-28 min-[130rem]:pr-[calc((100vw-130rem)/2+5.5rem)]">
+          {productGroups.map((g) => (
+            <div key={g.name} className="grid gap-x-6 gap-y-1 border-t border-line py-[clamp(0.875rem,2.4svh,2rem)] first:border-t-0 sm:grid-cols-[11rem_1fr]">
+              <h3 className="pt-2.5 font-sans text-base font-normal text-mist">{g.name}</h3>
+              <ul>
+                {g.items.map((p) => (
+                  <li key={p.id}>
+                    <Link href={`/products#${p.id}`} className="group -mx-4 flex min-h-11 items-center justify-between gap-4 rounded-xl px-4 py-1.5 transition-colors hover:bg-shelf focus-visible:bg-shelf">
+                      <span className="display-3 font-head text-foam transition-transform duration-300 group-hover:translate-x-1.5">{p.name}</span>
+                      <ArrowRight aria-hidden className="size-5 shrink-0 text-blue-text transition duration-300 lg:-translate-x-3 lg:opacity-0 lg:group-hover:translate-x-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-x-0 lg:group-focus-visible:opacity-100" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 

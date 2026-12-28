@@ -11,7 +11,7 @@ export const products = [
   { id: "floral-foam", name: "Floral foam", group: "Materials and industrial", tell: "Block size, for fresh or dried flowers, and pieces per box" },
 ];
 
-export const productGroups = [...new Set(products.map((p) => p.group))].map((name) => ({ name, items: products.filter((p) => p.group === name).map((p) => p.name) }));
+export const productGroups = [...new Set(products.map((p) => p.group))].map((name) => ({ name, items: products.filter((p) => p.group === name) }));
 
 export const productsPreview = {
   title: "Nine products we can help you source",

@@ -69,7 +69,8 @@ The full logo is too tall for a menu bar. Never put it in a white box, recolour 
 - Sections that tell one idea should also be at least one screen tall on desktop.
 - No empty areas. Fill space with a useful drawing, photo or larger type, not decoration.
 - Vary the layout from section to section. Avoid row after row of equal cards.
-- Curves come from the logo's arrows: arc-shaped image edges and path lines. Panels have small corners (6px), and buttons are fully rounded.
+- Photos fill their area edge to edge, or sit in a panel with even corners. Never round only one corner: it looks like a mistake. Curves from the logo's arrows belong in drawings and backgrounds.
+- Panels have even, soft corners, and buttons are fully rounded.
 - Do not reuse The Sailor website's look: no 60-degree stripes, no orange and green, none of its photos or text.
 
 ## 6. One drawing per page

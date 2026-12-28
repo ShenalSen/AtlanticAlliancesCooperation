@@ -2,7 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { Model } from "@/components/models/model";
 import { drawProduct } from "@/components/models/products";
 import { Button } from "@/components/ui/button";
@@ -10,12 +10,29 @@ import { products, productsPage } from "@/content/products";
 import { cn } from "@/lib/utils";
 import { MotionToggle } from "./motion-toggle";
 
+/** The product named in the address, such as /products#floral-foam. */
+function useNamedProduct() {
+  const hash = useSyncExternalStore(
+    (changed) => {
+      window.addEventListener("hashchange", changed);
+      return () => window.removeEventListener("hashchange", changed);
+    },
+    () => location.hash.slice(1),
+    () => "",
+  );
+  return products.findIndex((p) => p.id === hash);
+}
+
 /** Top of the products page: choose a product and its line model turns beside the list. */
 export function ProductShowcase({ children }: { children: ReactNode }) {
-  const [active, setActive] = useState(0);
+  const named = useNamedProduct();
+  const [picked, setActive] = useState<number | null>(null);
+  const active = picked ?? Math.max(named, 0);
   const chosen = products[active];
   return (
     <section className="first-screen relative overflow-hidden bg-night">
+      {/* Links to one product land at the top of the page. */}
+      {products.map((p) => <span key={p.id} id={p.id} className="absolute top-0" />)}
       <div className="shell grid gap-x-12 gap-y-6 pb-24 pt-6 lg:min-h-[calc(100svh-5.5rem)] lg:grid-cols-[1.02fr_1fr] lg:items-center lg:py-6">
         <div>
           {children}

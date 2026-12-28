@@ -12,8 +12,12 @@ export const drawBridge: Draw = (f) => {
   const { ctx: c, w, h, t, stage, p, enter } = f;
   const wide = w > 700;
   const D = 15;
-  const unit = ((wide ? 0.455 : 0.47) * w) / END;
-  const deckY = h * (wide ? 0.665 : 0.66);
+  // Same width as the row of cards: `shell` in globals.css, at most 2080 pixels with its side padding.
+  const row = Math.min(w, 2080) - 2 * clamp(w * 0.045, 20, 88);
+  const unit = (wide ? row / 2 + 5 : w * 0.47) / END;
+  // The cards take about 230 pixels at the bottom of a wide screen. The shore labels need 60 more above them.
+  const labelled = !wide || h > 740;
+  const deckY = !wide ? h * 0.66 : labelled ? Math.min(h * 0.665, h - 292) : h * 0.665;
   // On wide screens the towers stop below the page title, which ends about 275 pixels down.
   const tall = clamp(Math.min(h * (wide ? 0.29 : 0.42), wide ? deckY - 275 : h) / unit, 1.3, 5);
   const eye: P3 = [f.tilt.x * 0.9, 2.3 - f.tilt.y * 0.35, -D];
@@ -165,8 +169,9 @@ export const drawBridge: Draw = (f) => {
     }
   }
 
-  const y = deckY + (wide ? Math.min(unit * 0.62, h * 0.062) : h * 0.24);
-  const pad = wide ? w * 0.045 : 20;
+  if (!labelled) return;
+  const y = deckY + (wide ? 29 : h * 0.24);
+  const pad = wide ? (w - row) / 2 : 20;
   label(f, wide ? "Suppliers" : "Suppliers abroad", [pad, Math.min(y, h - 16)], { align: "left", alpha: enter });
   label(f, "Sri Lanka", [w - pad, Math.min(y, h - 16)], { align: "right", alpha: enter });
 };

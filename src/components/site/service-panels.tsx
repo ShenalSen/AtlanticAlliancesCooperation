@@ -18,7 +18,7 @@ const looks = [
 export function ServicePanels() {
   const [open, setOpen] = useState(0);
   return (
-    <ul className="shell mt-8 flex grow flex-col gap-4 lg:mt-10 lg:min-h-[24rem] lg:flex-row">
+    <ul className="shell mt-8 flex grow flex-col gap-4 lg:mt-10 lg:min-h-[21rem] lg:flex-row">
       {portfolio.items.map((p, i) => {
         const { photo, position } = looks[i];
         const on = i === open;

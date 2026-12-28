@@ -71,10 +71,10 @@ Logo, one-line description, pages, services, contact details, Privacy Policy, Co
 ## 5. Home page order
 
 1. **Hero:** headline, one sentence, "Send an Enquiry" and "Explore Our Services", with the night-globe drawing. Fills the first screen.
-2. **What we do:** the three portfolio areas: International Importing, Logistics Solutions, Global Sourcing.
+2. **What we do:** the three portfolio areas: International Importing, Logistics Solutions, Global Sourcing. The client strip closes this section.
 3. **The shipment journey:** source, freight, customs, storage, delivery. Each stage links to its service page.
 4. **Products preview:** a few items and a link to all nine.
-5. **Why choose us preview:** two or three reasons and a link, with the client strip.
+5. **Why choose us preview:** two or three reasons and a link.
 6. **Closing call to action.**
 
 Home may summarise. Inner pages must not repeat each other's sections, drawings or photos.

@@ -73,12 +73,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="what-we-do" className="flex flex-col bg-night pb-14 pt-16 lg:min-h-svh lg:pb-20 lg:pt-26">
+      <section id="what-we-do" className="flex flex-col bg-night pt-16 lg:min-h-svh lg:pt-26">
         <div className="shell grid gap-x-16 gap-y-4 lg:grid-cols-[1.1fr_1fr] lg:items-end">
           <h2 className="display-2">{portfolio.title}</h2>
           <p className="max-w-[38rem] lg:justify-self-end">{portfolio.intro}</p>
         </div>
         <ServicePanels />
+        {/* A low blue light, so that the glass has something to catch. */}
+        <div className="mt-12 bg-radial-[60%_160%_at_50%_100%] from-blue/35 to-transparent lg:mt-8">
+          <ClientStrip />
+        </div>
       </section>
 
       <Journey />
@@ -116,7 +120,7 @@ export default function HomePage() {
         <Image src={photos.shipArriving.src} alt={photos.shipArriving.alt} fill sizes="(min-width: 1024px) 100vw, 170vw" quality={82} className="object-cover object-[72%_40%]" />
         <div aria-hidden className="absolute inset-0 bg-linear-to-t from-night from-24% via-night/75 via-55% to-night/10 lg:from-14% lg:via-night/40 lg:via-45%" />
         <div aria-hidden className="absolute inset-y-0 left-0 hidden w-3/5 bg-linear-to-r from-night/85 to-transparent lg:block" />
-        <div className="shell relative pb-12 pt-[46svh] lg:pb-10 lg:pt-28">
+        <div className="shell relative pb-20 pt-[46svh] lg:pt-28">
           <h2 className="display-2 max-w-[15ch]">{reasons.title}</h2>
           <p className="lede mt-5 max-w-[36rem] text-foam">{reasons.text}</p>
           <Link href="/why-choose-us" className="text-link mt-4 inline-flex min-h-11 items-center gap-2">Why choose us<ArrowRight aria-hidden className="size-4" /></Link>
@@ -129,7 +133,6 @@ export default function HomePage() {
             ))}
           </ul>
         </div>
-        <ClientStrip />
       </section>
 
       <Closing {...closing} />

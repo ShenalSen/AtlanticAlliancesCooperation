@@ -116,7 +116,7 @@ Each drawing plays in stages that match the text beside it. Selecting a line of 
 - **Focus ring:** 3px `foam`, with a gap, visible on every background.
 - **Form fields:** `shelf` fill, `edge` border, label always above. Errors use `danger`, an icon and words.
 - **Cookie button:** 48px round, bottom left, `shelf` (dark blue) with an off-white cookie drawn in lines. It must not cover text on the first screen on desktop.
-- **Client strip:** one glass strip over a photo, with no visible heading. All logos in `foam`, so they read as one set.
+- **Client strip:** one glass strip at the end of "Three things we do for you", with no visible heading. All logos in `foam`, so they read as one set.
 - **Tap targets:** at least 44px.
 
 ## 10. Avoid

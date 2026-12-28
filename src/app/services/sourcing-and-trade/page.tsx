@@ -23,8 +23,8 @@ export default function SourcingPage() {
       <TradePanels />
 
       <section className="section relative overflow-hidden bg-night">
-        <svg aria-hidden viewBox="0 0 900 620" className="absolute -right-24 top-0 h-full max-lg:opacity-40">
-          <path d="M-20 560C380 560 690 400 860 40" className="fill-none stroke-blue/60" strokeWidth="90" />
+        <svg aria-hidden viewBox="0 0 900 620" className="absolute -right-24 top-0 h-full overflow-visible max-lg:opacity-40">
+          <path d="M-560 722C-380 722 -300 560 -20 560C380 560 690 400 860 40" className="fill-none stroke-blue/60" strokeWidth="90" />
           <path d="M120 660C460 660 740 520 900 220" className="fill-none stroke-teal/60" strokeWidth="60" />
         </svg>
         <div className="shell relative grid items-center gap-x-20 gap-y-10 lg:grid-cols-[1fr_1.05fr]">

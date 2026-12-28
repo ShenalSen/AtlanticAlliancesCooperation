@@ -20,7 +20,7 @@ export const productsPreview = {
 
 export const productsPage = {
   title: "Products we can help you source",
-  lede: "Choose one to see it turn. We source each order from a supplier that fits it.",
+  lede: "Here are nine we know well. We source each order from a supplier that fits it.",
   model: "A turning line drawing of the chosen product.",
   other: { title: "Looking for something else?", text: "This list is where we start, not where we stop. Tell us what you need, and we will look for a supplier." },
 };

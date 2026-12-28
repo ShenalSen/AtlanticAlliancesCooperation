@@ -86,7 +86,7 @@ Large animated line drawings on canvas, light lines on the dark background. Each
 | Freight forwarding | Cross-section: a plane above, a ship below, same start and end. Visitors switch between air and sea | Speed against cost and volume |
 | Customs clearance | Sheets of paper line up with a container, then a gate opens and the line turns teal | Why documents matter |
 | Storage and delivery | A warehouse seen in outline; cartons go to shelves, then out along streets to doors | Storage, transport and door-to-door |
-| Products | Each product drawn as a turning wire model | What can be sourced |
+| Products | Each product drawn as a turning wire model, changing every 3 seconds. The list to choose from is hidden on phones and tablets | What can be sourced |
 | About Us | Many lines from across the world meet at one point and spread out in Sri Lanka | The tagline |
 | Why Choose Us | A bridge built in five parts, each above its card, with a lorry crossing from suppliers abroad to Sri Lanka | The company is the bridge, and five reasons hold it up |
 

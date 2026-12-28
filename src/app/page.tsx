@@ -74,9 +74,9 @@ export default function HomePage() {
       </section>
 
       <section id="what-we-do" className="flex flex-col bg-night pt-16 lg:min-h-svh lg:pt-26">
-        <div className="shell grid gap-x-16 gap-y-4 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+        <div className="shell">
           <h2 className="display-2">{portfolio.title}</h2>
-          <p className="max-w-[38rem] lg:justify-self-end">{portfolio.intro}</p>
+          <p className="mt-3 max-w-[44rem] lg:max-w-[66rem]">{portfolio.intro}</p>
         </div>
         <ServicePanels />
         {/* A low blue light, so that the glass has something to catch. */}

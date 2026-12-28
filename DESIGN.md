@@ -34,7 +34,7 @@ Rules:
 - No pure black background and no pure white body text. Both feel harsh.
 - Raise a panel by making it lighter, not by adding a shadow.
 - Use blue and teal in small amounts. If everything glows, nothing stands out.
-- One full-width light section (`foam` background, `night` text) is used on About Us, to give the eye a rest.
+- One full-width light section (`foam` background, `night` text) is used on About Us, to give the eye a rest. A photo lies under the light layer, and the text sits on frosted white (`glass-light`).
 - The site is dark by design. Set `color-scheme: dark` so scrollbars and form controls match. No light/dark switch in the first version.
 
 ### Glass (asked for by the owner)

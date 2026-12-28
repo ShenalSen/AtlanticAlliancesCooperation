@@ -1,4 +1,4 @@
-/** Stock photos, darkened and cooled as DESIGN.md asks. None shows the company's own property. Each is used once. */
+/** Stock photos. Most are darkened and cooled as DESIGN.md asks; those on About Us keep their own colours. None shows the company's own property. Each is used once. */
 export type SitePhoto = { src: string; width: number; height: number; alt: string; author: string | null; source: string; licence: string };
 
 const licence = "Unsplash Licence";
@@ -11,4 +11,7 @@ export const photos = {
   warehouseAisle: { src: "/images/photos/warehouse-aisle.jpg", width: 1500, height: 2000, alt: "A long warehouse aisle between tall shelves", author: null, source: "https://images.unsplash.com/photo-1553413077-190dd305871c", licence },
   shipAtBerth: { src: "/images/photos/ship-at-berth.jpg", width: 2200, height: 1467, alt: "A loaded container ship beside port cranes", author: null, source: "https://images.unsplash.com/photo-1578575437130-527eed3abbec", licence },
   wingClouds: { src: "/images/photos/wing-clouds.jpg", width: 2200, height: 1461, alt: "An aircraft wing above evening clouds", author: null, source: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05", licence },
+  sigiriya: { src: "/images/photos/sigiriya-rock.jpg", width: 2400, height: 1600, alt: "Sigiriya rock rising above misty forest in Sri Lanka", author: null, source: "https://images.unsplash.com/photo-1588598198321-9735fd52455b", licence },
+  earthLights: { src: "/images/photos/earth-lights.jpg", width: 1800, height: 1198, alt: "City lights on the night side of the Earth, seen from space", author: null, source: "https://images.unsplash.com/photo-1451187580459-43490279c0fa", licence },
+  handshake: { src: "/images/photos/handshake.jpg", width: 1800, height: 1202, alt: "Two people shaking hands", author: null, source: "https://images.unsplash.com/photo-1521791136064-7986c2920216", licence },
 } satisfies Record<string, SitePhoto>;

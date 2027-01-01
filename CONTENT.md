@@ -32,7 +32,7 @@ The owner asked for suitable wording. Drafted from the profile:
 
 ## Clients shown on the website
 
-Named by the owner, shown as a logo strip: Macksons, Macktiles Lanka, Diamond Best Foods, Suleco (Pvt) Ltd, GRF Holdings (Pvt) Ltd, Multilac, DSI Supersport, Zoomtech.lk, Siegman Electric, Mans Lanka Private Limited.
+Named by the owner, shown as a logo strip: Macksons, Macktiles Lanka, Diamond Best Foods, Suleco (Pvt) Ltd, GRF Holdings (Pvt) Ltd, Zoomtech.lk, Siegman Electric, Mans Lanka Private Limited.
 
 The logo files were cut from the owner's screenshots and redrawn in one colour. Replace them with originals when available, and make sure each client agrees to be shown.
 

@@ -130,7 +130,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .marquee-track { animation: marquee 46s linear infinite; }
+  .marquee-track { animation: marquee 112s linear infinite; }
   .settle { animation: settle 0.9s var(--d, 0.1s) cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 }
 /* The pause control stops everything that loops. */
